@@ -1,0 +1,21 @@
+class Solution:
+    def subsets(self, nums: List[int]) -> List[List[int]]:
+        def subsetRecur(i, arr, res, subset):
+            if i == len(arr):
+                res.append(list(subset))
+                return
+            else:
+                # Include
+                subset.append(arr[i])
+                subsetRecur(i + 1, arr, res, subset)
+
+                # Exclude
+                subset.pop()
+                subsetRecur(i + 1, arr, res, subset)
+
+        res = []
+        subset = []
+        subsetRecur(0, nums, res, subset)
+
+        return res
+        
